@@ -1,0 +1,32 @@
+.c-nav {
+    background: transparent !important;
+    backdrop-filter: blur(4px);
+    box-shadow: 5px 5px 10px rgba(255, 255, 255, 0.2);
+}
+
+.c-nav-title {
+    color: white;
+}
+
+.navbar-nav .nav-item {
+    border-bottom: 2px solid transparent;
+    transition: 0.3s ease-in-out;
+}
+
+.navbar-nav .nav-item:hover {
+    border-bottom: 2px solid white;
+    /* font-weight: 900; */
+}
+
+.navbar-nav .nav-item.active {
+    border-bottom: 2px solid white;
+    font-weight: 900;
+}
+
+.navbar-nav .nav-item .nav-link {
+    color: white !important ;
+}
+
+.c-navbar-collapse {
+    color: white !important;
+}

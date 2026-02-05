@@ -1,0 +1,30 @@
+.c-card {
+    background-color: transparent;
+    color: white;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.c-card:hover {
+  transform: translateY(-10px); /* Moves the card up */
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.8) !important;
+}
+
+.c-card img {
+  transition: transform 0.5s ease;
+}
+
+.c-card:hover img {
+  transform: scale(1.1);
+}
+
+.c-card img {
+  transition: transform 0.5s ease;
+}
+
+.c-card:hover img {
+  transform: scale(1.1);
+}

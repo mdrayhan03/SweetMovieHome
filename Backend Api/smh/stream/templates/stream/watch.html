@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Watching: {{ movie.movie_name }}</title>
+    <link href="https://vjs.zencdn.net/8.10.0/video-js.css" rel="stylesheet" />
+</head>
+<body>
+
+    <div style="max-width: 900px; margin: 20px auto;">
+        <h1>{{ movie.movie_name }}</h1>
+        
+        {% if movie.status == 'ready' %}
+            <video
+                id="my-video"
+                class="video-js vjs-big-play-centered"
+                controls
+                preload="auto"
+                width="800"
+                height="450"
+                data-setup='{}'>
+                <source src="/api/media/hls/{{ movie.id }}/playlist.m3u8" type="application/x-mpegURL">
+                <p class="vjs-no-js">To view this video please enable JavaScript.</p>
+            </video>
+        {% else %}
+            <div style="padding: 50px; background: #f0f0f0; text-align: center;">
+                <h3>Movie Status: {{ movie.get_status_display }}</h3>
+                <p>We are currently processing your 2GB file. Please check back in a moment.</p>
+            </div>
+        {% endif %}
+
+        <div style="margin-top: 20px;">
+            <h3>Description</h3>
+            <p>{{ movie.description }}</p>
+        </div>
+    </div>
+
+    <script src="https://vjs.zencdn.net/8.10.0/video.min.js"></script>
+</body>
+</html>
