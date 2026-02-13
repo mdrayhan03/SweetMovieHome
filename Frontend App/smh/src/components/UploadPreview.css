@@ -1,0 +1,20 @@
+.c-preview {
+    margin-top: 10px;
+    aspect-ratio: 16/9;
+    background-color: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.c-demo-preview {
+    background-color: rgba(0, 0, 0, 0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.c-demo-pause {
+    color: rgba(255, 255, 255, 0.3);
+}

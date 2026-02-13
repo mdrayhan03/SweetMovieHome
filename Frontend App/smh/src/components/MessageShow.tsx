@@ -16,6 +16,10 @@ const MessageShow = ({ message, type = "success", onClose }: Props) => {
   };
 
   useEffect(() => {
+    if (!message) return;
+
+    // Reset progress immediately when a new message arrives
+    setProgress(0);
     // 1. Setup for the Progress Bar
     const duration = 3000; // Total time in ms
     const intervalTime = 30; // Update every 30ms for smoothness
@@ -26,7 +30,6 @@ const MessageShow = ({ message, type = "success", onClose }: Props) => {
       const currentProgress = (elapsed / duration) * 100;
 
       if (currentProgress >= 100) {
-        setProgress(100);
         clearInterval(progressTimer);
       } else {
         setProgress(currentProgress);

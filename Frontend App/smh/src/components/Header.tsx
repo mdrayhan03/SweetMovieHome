@@ -1,17 +1,21 @@
+import { NavLink, useLocation } from "react-router-dom";
 import { Search } from "react-bootstrap-icons";
 
 import logo from "../assets/react.svg";
 import "./Header.css";
 
 const Header = ({ isSearch, onSearchClick }: any) => {
+  const location = useLocation() ;
+  const isActive = (path: any) => location.pathname === path ;
+
   return (
     <>
       <nav className="navbar navbar-expand-lg bg-body-tertiary p-3 c-nav">
         <div className="container-fluid">
-          <a className="navbar-brand d-flex gap-2" href="#">
+          <NavLink className="navbar-brand d-flex gap-2" to="/">
             <img src={logo} alt="" />
             <span className="c-nav-title">Sweet Movie Home</span>
-          </a>
+          </NavLink>
           <button
             className="navbar-toggler"
             type="button"
@@ -38,20 +42,25 @@ const Header = ({ isSearch, onSearchClick }: any) => {
                   <Search />
                 </a>
               </li>
-              <li className="nav-item active">
-                <a className="nav-link" aria-current="page" href="#">
+              <li className={`nav-item ${isActive("/") && 'active'}`}>
+                <NavLink className="nav-link" aria-current="page" to="/">
                   Home
-                </a>
+                </NavLink>
               </li>
-              <li className="nav-item">
-                <a className="nav-link" href="#">
+              <li className={`nav-item ${isActive("/movies") && 'active'}`}>
+                <NavLink className="nav-link" to="/movies">
                   Movies
-                </a>
+                </NavLink>
               </li>
-              <li className="nav-item">
-                <a className="nav-link" href="#">
+              <li className={`nav-item ${isActive("/upload") && 'active'}`}>
+                <NavLink className="nav-link" to="/upload">
+                  Upload
+                </NavLink>
+              </li>
+              <li className={`nav-item ${isActive("/about") && 'active'}`}>
+                <NavLink className="nav-link" to="/about">
                   About
-                </a>
+                </NavLink>
               </li>
             </ul>
           </div>

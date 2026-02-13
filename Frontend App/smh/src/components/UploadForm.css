@@ -1,0 +1,26 @@
+
+.c-upload-progress {
+  margin-top: 10px;
+  height: 12px;
+  background-color: rgba(255, 255, 255, 0.3);
+  border-radius: 20px;  
+}
+
+.c-form {
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+}
+
+.c-form-input {
+  background: transparent;
+  color: white;
+}
+
+.c-form-input:focus {
+  background: transparent;
+  color: white;
+}
+
+.c-form-input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+  font-style: italic;
+}

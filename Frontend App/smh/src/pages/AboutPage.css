@@ -1,0 +1,12 @@
+.c-contact {
+    transition: 0.3s ease-in-out;
+}
+
+.c-contact:hover {
+    transform: translateY(-10px);
+}
+
+.c-contact-text {
+    color: white;
+    /* display: none; */
+}

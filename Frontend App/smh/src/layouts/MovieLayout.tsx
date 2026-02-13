@@ -1,39 +1,38 @@
 import { useState, useEffect } from "react";
-import { useOutletContext } from "react-router-dom";
 
 import Loading from "../components/Loading";
 import MovieService from "../services/MovieService";
 import MovieCard from "../components/MovieCard";
-import MessageShow from "../components/MessageShow";
 
 import "./MovieLayout.css";
 
-interface Message {
-  msg: string;
-  type?: "success" | "danger" | "warning" | "info";
-}
-
-const MovieLayout = () => {
+const MovieLayout = ({searchQuery, onMovieLoad} : {searchQuery : string,
+  onMovieLoad: (m: { msg: string, type?: "success" | "danger" | "warning" | "info" }) => void 
+}) => {
   // const [query, setQuery] = useState("chicken");
   const [movies, setMovies] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [message, setMessage] = useState<Message>({ msg: "" });
 
-  const { searchQuery } = useOutletContext<{ searchQuery: string }>();
+  const handleMessage = (msg: string, type: "success" | "danger" | "warning" | "info") => {
+    onMovieLoad({
+      msg: msg,
+      type: type
+    })
+  }
 
   useEffect(() => {
-
     setLoading(true);
     MovieService(searchQuery)
       .then((data) => {
         setMovies(data || []);
+        // setMessage({
+        //   msg: "Movie loaded successfully.",
+        //   type: "success",
+        // });
         setLoading(false);
       })
       .catch((err) => {
-        setMessage({
-          msg: "Failed to load movies. Please try again.",
-          type: "danger",
-        });
+        handleMessage("Failed to load movies. Please try again.", "danger");
         console.error(err);
         setLoading(false);
       });
@@ -42,11 +41,6 @@ const MovieLayout = () => {
   return (
     <>
       <div className="container c-container">
-        <MessageShow
-          message={message.msg}
-          type={message?.type}
-          onClose={() => setMessage({ msg: "" })}
-        />
         {loading && <Loading />}
         <div className="c-movies">
           {movies && movies.length > 0

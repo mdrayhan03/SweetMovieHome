@@ -1,4 +1,4 @@
-import { useParams } from "react-router-dom";
+import { useOutletContext, useParams } from "react-router-dom";
 
 import VideoPlayer from "../components/VideoPlayer";
 import MovieLayout from "../layouts/MovieLayout";
@@ -6,6 +6,7 @@ import MovieLayout from "../layouts/MovieLayout";
 const MoviePage = () => {
   // 1. Extract id (TS sees this as string | undefined)
   const { id } = useParams<{ id: string }>();
+  const { setMessage } = useOutletContext<{ setMessage : ( msg: { msg: string, type?: "success" | "danger" | "warning" | "info" }) => void ;}>();
 
   // 2. Convert to int with a fallback string to satisfy parseInt
   const movieId = parseInt(id ?? "", 10);
@@ -24,7 +25,7 @@ const MoviePage = () => {
       <div className="container">
         <VideoPlayer id={movieId} />
       </div>
-      <MovieLayout />
+      <MovieLayout searchQuery={""} onMovieLoad={setMessage} />
     </>
   );
 };
